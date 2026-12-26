@@ -3,7 +3,7 @@
 use anyhow::{Context, Result, ensure};
 use sha2::{Digest, Sha256};
 use std::fs::File;
-use std::io::{Read, Write};
+use std::io::{Read, Seek, Write};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
@@ -125,9 +125,15 @@ struct Alone(File);
 
 impl Alone {
     fn open(path: &Path) -> Result<Self> {
-        let file = File::options().create(true).read(true).append(true).open(path)?;
+        // Not with `append`: Windows does not let a file opened that way be emptied.
+        let file = File::options().create(true).truncate(false).read(true).write(true).open(path)?;
         ensure!(file.try_lock().is_ok(), "it is already being downloaded by another Clarim");
         Ok(Self(file))
+    }
+
+    fn empty(&mut self) -> std::io::Result<()> {
+        self.0.set_len(0)?;
+        self.0.rewind()
     }
 }
 
@@ -153,7 +159,7 @@ fn fetch(from: &str, path: &Path, model: &Model, mut progress: impl FnMut(u64)) 
         here += count as u64;
     }
     if here > model.size {
-        file.0.set_len(0)?;
+        file.empty()?;
         (sum, here) = (Sha256::new(), 0);
     }
     if here < model.size {
@@ -170,7 +176,7 @@ fn fetch(from: &str, path: &Path, model: &Model, mut progress: impl FnMut(u64)) 
         let answer = call.call()?;
         // Whoever does not know how to continue sends it all again.
         if answer.status() != 206 {
-            file.0.set_len(0)?;
+            file.empty()?;
             (sum, here) = (Sha256::new(), 0);
         }
         // Never more than it should have, whatever comes.
