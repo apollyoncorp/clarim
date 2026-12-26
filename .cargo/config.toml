@@ -1,0 +1,6 @@
+[env]
+# The oldest macOS it runs on, which is the one the voice library asks for. Without it, whisper.cpp is built only for
+# the macOS of the computer that builds it, and closes on an older one.
+MACOSX_DEPLOYMENT_TARGET = "13.4"
+# Without it, whisper.cpp is built only for the exact processor of that computer.
+GGML_NATIVE = "OFF"

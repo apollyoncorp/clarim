@@ -1,0 +1,56 @@
+[package]
+name = "clarim-hub"
+version = "0.1.0"
+edition = "2024"
+description = "Talk out loud to the coding agents you already have open"
+license = "MIT"
+repository = "https://github.com/apollyoncorp/clarim"
+publish = false
+
+[lib]
+name = "clarim_hub"
+
+[[bin]]
+name = "clarim-hub"
+path = "src/main.rs"
+
+[features]
+# A simulated room in place of the microphone, for tests. Never in what people run.
+lab = []
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+futures-util = "0.3"
+tokio-tungstenite = "0.29"
+cpal = "0.18"
+hound = "3"
+# A lock here is not left stuck by a failure that happened while it was held.
+parking_lot = "0.12"
+msedge-tts = { version = "0.4", features = ["tokio-runtime"] }
+rodio = { version = "0.23", default-features = false, features = ["playback", "mp3"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+uuid = { version = "1", features = ["serde", "v4", "v7"] }
+ureq = { version = "3", features = ["json"] }
+ort = "2.0.0-rc"
+regex = "1"
+unicode-normalization = "0.1.26"
+zip = { version = "9.10.1", default-features = false }
+sys-locale = "0.3.2"
+sha2 = "0.11.3"
+sonora = "0.3.0"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+
+[target.'cfg(unix)'.dependencies]
+nix = { version = "0.32", features = ["term", "process", "signal", "ioctl", "fs"] }
+vt100 = "0.18"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+whisper-rs = { version = "0.16", features = ["metal"] }
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+whisper-rs = "0.16"

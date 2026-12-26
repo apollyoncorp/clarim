@@ -1,0 +1,5 @@
+target/
+.DS_Store
+*.log
+.claude-plugin/types/
+desktop/gen/

@@ -1,0 +1,8 @@
+[workspace]
+members = ["hub", "desktop"]
+exclude = ["vendor"]
+resolver = "3"
+
+# See vendor/README.md.
+[patch.crates-io]
+whisper-rs-sys = { path = "vendor/whisper-rs-sys" }

@@ -1,0 +1,40 @@
+[package]
+name = "clarim"
+version = "0.1.0"
+edition = "2024"
+description = "The floating faces of Clarim"
+license = "MIT"
+repository = "https://github.com/apollyoncorp/clarim"
+publish = false
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+clarim-hub = { path = "../hub" }
+cpal = "0.18"
+hound = "3"
+# A lock here is not left stuck by a failure that happened while it was held.
+parking_lot = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2.13", features = ["macos-private-api"] }
+tauri-plugin-global-shortcut = "2.4"
+tauri-plugin-single-instance = "2.5"
+tokio = { version = "1", features = ["full"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+tauri-nspanel = "2.1"
+objc2-core-foundation = { version = "0.3", features = ["CFArray", "CFData", "CFDictionary", "CFNumber", "CFString"] }
+objc2-core-graphics = { version = "0.3", features = ["CGDirectDisplay", "CGSession"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_RemoteDesktop"] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+# See `hub/src/room.rs`.
+lab = ["clarim-hub/lab"]

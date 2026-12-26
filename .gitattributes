@@ -1,0 +1,3 @@
+# Recorded byte by byte from a terminal: a changed line ending breaks the tests.
+hub/tests/screens/** -text
+*.sh text eol=lf

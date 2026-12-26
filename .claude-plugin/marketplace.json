@@ -1,0 +1,5 @@
+{
+  "name": "clarim",
+  "owner": { "name": "Apollyon Corp" },
+  "plugins": [{ "name": "clarim", "source": "./mods/clarim" }]
+}

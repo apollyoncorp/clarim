@@ -1,0 +1,21 @@
+{
+  "productName": "Clarim",
+  "version": "0.1.0",
+  "identifier": "com.apollyoncorp.clarim",
+  "build": { "frontendDist": "ui" },
+  "bundle": { "macOS": { "minimumSystemVersion": "13.4" } },
+  "app": {
+    "macOSPrivateApi": true,
+    "withGlobalTauri": true,
+    "security": { "csp": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'" },
+    "windows": [
+      {
+        "label": "dock", "title": "Clarim", "url": "index.html",
+        "width": 150, "height": 420, "visible": false,
+        "decorations": false, "transparent": true, "shadow": false, "resizable": false,
+        "alwaysOnTop": true, "visibleOnAllWorkspaces": true, "skipTaskbar": true,
+        "focus": false, "focusable": false, "acceptFirstMouse": true
+      }
+    ]
+  }
+}
